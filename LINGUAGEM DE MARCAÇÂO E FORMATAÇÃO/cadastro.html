@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <title>LimpaIbura - Criar conta</title>
+</head>
+<body>
+    <main class="g-16_cadastro">
+        <img class="g-16_cadastro-imagem" src="img/ilustracao_login_fundo.png" alt="Ilustração de um bairro com canal limpo e moradores cuidando">
+
+        <div class="g-16_form">
+            <form id="f-cadastro" action="/api/cadastro" method="POST"></form>
+            <a class="g-16_voltar" href="index.html">
+                <img class="g-16_voltar-seta" src="img/icon_seta-esquerda-verde.png" alt="">
+                <p class="g-16_voltar-texto">Voltar para o início</p>
+            </a>
+
+            <h1 class="g-16_titulo">Crie sua conta.</h1>
+            <p class="g-16_subtitulo">Para começar, use seu nome e um e-mail ou telefone.</p>
+
+            <p class="g-16_label-nome">Nome completo</p>
+            <input class="g-16_input-nome" type="text" name="nome" form="f-cadastro" placeholder="Digite seu nome completo" required minlength="3" maxlength="79">
+
+            <p class="g-16_label-tipo">Como prefere se cadastrar?</p>
+            <div class="g-16_abas">
+                <button class="g-16_aba-ativa" id="aba-email" type="button">E-mail</button>
+                <button class="g-16_aba" id="aba-telefone" type="button">Telefone</button>
+            </div>
+            <input type="hidden" id="tipo" name="tipo" value="email" form="f-cadastro">
+            <input class="g-16_input-contato" id="contato" type="email" name="contato" form="f-cadastro" placeholder="Digite seu e-mail" required maxlength="79">
+
+            <p class="g-16_label-nome">CEP (opcional)</p>
+            <input class="g-16_input-nome" type="text" name="cep" form="f-cadastro" placeholder="00000-000" maxlength="9" inputmode="numeric">
+
+            <p class="g-16_label-nome">Rua</p>
+            <input class="g-16_input-nome" type="text" name="rua" form="f-cadastro" placeholder="Nome da rua" required maxlength="99">
+
+            <p class="g-16_label-nome">Número</p>
+            <input class="g-16_input-nome" type="text" name="numero" form="f-cadastro" placeholder="Número da casa" required maxlength="11">
+
+            <p class="g-16_label-nome">Complemento (opcional)</p>
+            <input class="g-16_input-nome" type="text" name="complemento" form="f-cadastro" placeholder="Apto, bloco, referência" maxlength="59">
+
+            <p class="g-16_label-nome">Bairro</p>
+            <input class="g-16_input-nome" type="text" name="bairro" form="f-cadastro" placeholder="Seu bairro" required maxlength="59">
+
+            <p class="g-16_label-nome">Cidade</p>
+            <input class="g-16_input-nome" type="text" name="cidade" form="f-cadastro" placeholder="Sua cidade" required maxlength="59">
+
+            <p class="g-16_label-senha">Senha</p>
+            <div class="g-16_senha">
+                <input class="g-16_senha-input" id="senha" type="password" name="senha" form="f-cadastro" placeholder="Crie uma senha" required minlength="8" maxlength="99">
+                <img class="g-16_senha-icone" src="img/icon_olho.png" alt="Mostrar senha">
+            </div>
+            <p class="g-16_ajuda">Use pelo menos 8 caracteres.</p>
+
+            <p class="g-16_label-confirmar">Confirmar senha</p>
+            <div class="g-16_senha">
+                <input class="g-16_senha-input" id="confirmar" type="password" name="confirmar" form="f-cadastro" placeholder="Digite a senha novamente" required maxlength="99">
+                <img class="g-16_senha-icone" src="img/icon_olho.png" alt="Mostrar senha">
+            </div>
+
+            <div class="g-16_check-termos">
+                <input class="g-16_check-caixa" type="checkbox" name="termos" value="1" form="f-cadastro" required>
+                <p class="g-16_check-texto-verde">Concordo com os Termos de uso e li a<br>Política de privacidade.</p>
+            </div>
+            <div class="g-16_check-novidades">
+                <input class="g-16_check-caixa" type="checkbox" name="autoriza" value="1" form="f-cadastro">
+                <p class="g-16_check-texto">Quero receber atualizações das minhas denúncias<br>por e-mail. (Opcional)</p>
+            </div>
+
+            <button class="g-16_botao" type="submit" form="f-cadastro">Criar minha conta<img class="g-16_botao-seta" src="img/icon_seta-direita.png" alt=""></button>
+
+            <div class="g-16_entrar">
+                <p class="g-16_entrar-texto">Já tem uma conta?</p>
+                <a class="g-16_entrar-link" href="login.html">Entrar</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+    (function () {
+        var form = document.getElementById('f-cadastro');
+        var contato = document.getElementById('contato');
+        var tipo = document.getElementById('tipo');
+        var abaEmail = document.getElementById('aba-email');
+        var abaTel = document.getElementById('aba-telefone');
+
+        function escolher(t) {
+            var tel = t === 'telefone';
+            tipo.value = t;
+            contato.type = tel ? 'tel' : 'email';
+            contato.placeholder = tel ? 'Digite seu telefone com DDD' : 'Digite seu e-mail';
+            contato.value = '';
+            abaEmail.className = tel ? 'g-16_aba' : 'g-16_aba-ativa';
+            abaTel.className = tel ? 'g-16_aba-ativa' : 'g-16_aba';
+        }
+        abaEmail.addEventListener('click', function () { escolher('email'); });
+        abaTel.addEventListener('click', function () { escolher('telefone'); });
+
+        // olho: mostrar/esconder senha
+        document.querySelectorAll('.g-16_senha-icone').forEach(function (olho) {
+            olho.style.cursor = 'pointer';
+            olho.addEventListener('click', function () {
+                var campo = olho.parentNode.querySelector('input');
+                campo.type = campo.type === 'password' ? 'text' : 'password';
+            });
+        });
+
+        // confere se as senhas são iguais antes de enviar
+        form.addEventListener('submit', function (e) {
+            if (document.getElementById('senha').value !== document.getElementById('confirmar').value) {
+                e.preventDefault();
+                alert('As senhas não são iguais.');
+            }
+        });
+    })();
+    </script>
+</body>
+</html>
